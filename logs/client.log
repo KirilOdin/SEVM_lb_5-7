@@ -1698,3 +1698,65 @@
 2026-11-23 19:57:39,311 - ClientLogger - INFO - Система: Hostage покинул чат
 2026-11-23 19:59:40,969 - ClientLogger - INFO - Сервер разорвал соединение.
 2026-11-23 19:59:40,969 - ClientLogger - INFO - Отключено от сервера.
+2026-12-07 15:11:49,779 - ClientLogger - ERROR - Не удалось установить соединение: [Errno 111] Connection refused
+2026-12-07 15:11:49,781 - ClientLogger - INFO - Отключено от сервера.
+2026-12-07 15:12:02,277 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-07 15:12:02,282 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-07 15:12:11,431 - ClientLogger - INFO - Отключено от сервера.
+2026-12-07 15:15:01,658 - ClientLogger - ERROR - Не удалось установить соединение: [Errno 111] Connection refused
+2026-12-07 15:15:01,658 - ClientLogger - INFO - Отключено от сервера.
+2026-12-07 15:24:43,953 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-07 15:24:43,958 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-07 15:24:49,905 - ClientLogger - INFO - Получено: Hostage|уцуц
+2026-12-07 15:24:50,114 - ClientLogger - INFO - Получено: Hostage|уц
+2026-12-07 15:24:50,241 - ClientLogger - INFO - Получено: Hostage|уц
+2026-12-07 15:24:50,406 - ClientLogger - INFO - Получено: Hostage|уц
+2026-12-07 15:24:50,528 - ClientLogger - INFO - Получено: Hostage|у
+2026-12-07 15:24:57,922 - ClientLogger - INFO - Сервер разорвал соединение.
+2026-12-07 15:24:57,922 - ClientLogger - INFO - Отключено от сервера.
+2026-12-07 15:25:02,572 - ClientLogger - ERROR - Не удалось установить соединение: [Errno 111] Connection refused
+2026-12-07 15:25:02,574 - ClientLogger - INFO - Отключено от сервера.
+2026-12-07 15:25:05,811 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-07 15:25:05,817 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-07 15:25:09,859 - ClientLogger - INFO - Получено: Hostage|ж
+2026-12-07 15:25:10,049 - ClientLogger - INFO - Получено: Hostage|ж
+2026-12-07 15:25:22,807 - ClientLogger - INFO - Сервер разорвал соединение.
+2026-12-07 15:25:22,807 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 16:00:32,725 - ClientLogger - ERROR - Не удалось установить соединение: [Errno 111] Connection refused
+2026-12-17 16:00:32,727 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 16:01:00,534 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-17 16:01:00,536 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 16:02:04,914 - ClientLogger - INFO - Система: Hostage загрузил файл: Chikoi The Maid - Asper Girl [Yakui The Maid Cover].mp3
+2026-12-17 16:14:54,007 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-17 16:14:54,018 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 16:15:15,928 - ClientLogger - INFO - Система: Hostage загрузил файл: Chikoi The Maid - Asper Girl [Yakui The Maid Cover].mp3
+2026-12-17 16:33:26,569 - ClientLogger - INFO - Сервер разорвал соединение.
+2026-12-17 16:33:26,571 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 16:41:18,932 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-17 16:41:18,936 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 16:44:00,909 - ClientLogger - INFO - Получено: Hostage|Hello World!
+2026-12-17 16:44:02,688 - ClientLogger - INFO - Система: Результат: Сумма = 18. Наименьший делитель = 2.
+2026-12-17 16:50:07,915 - ClientLogger - INFO - Получено: READY
+2026-12-17 16:50:12,920 - ClientLogger - ERROR - Ошибка ожидания READY: timed out
+2026-12-17 16:50:12,922 - ClientLogger - INFO - Ошибка при получении сообщения: timed out
+2026-12-17 16:50:12,923 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 16:50:16,590 - ClientLogger - ERROR - Ошибка ожидания READY: [Errno 9] Bad file descriptor
+2026-12-17 16:50:17,249 - ClientLogger - ERROR - Ошибка ожидания READY: [Errno 9] Bad file descriptor
+2026-12-17 16:50:17,425 - ClientLogger - ERROR - Ошибка ожидания READY: [Errno 9] Bad file descriptor
+2026-12-17 16:50:17,588 - ClientLogger - ERROR - Ошибка ожидания READY: [Errno 9] Bad file descriptor
+2026-12-17 16:50:17,772 - ClientLogger - ERROR - Ошибка ожидания READY: [Errno 9] Bad file descriptor
+2026-12-17 16:50:22,836 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-17 16:50:22,841 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 16:50:27,809 - ClientLogger - INFO - Получено: READY
+2026-12-17 16:50:32,813 - ClientLogger - ERROR - Ошибка ожидания READY: timed out
+2026-12-17 16:50:32,814 - ClientLogger - INFO - Ошибка при получении сообщения: timed out
+2026-12-17 16:50:32,815 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 16:50:36,090 - ClientLogger - ERROR - Ошибка ожидания READY: [Errno 9] Bad file descriptor
+2026-12-17 16:50:36,630 - ClientLogger - ERROR - Ошибка ожидания READY: [Errno 9] Bad file descriptor
+2026-12-17 16:50:36,780 - ClientLogger - ERROR - Ошибка ожидания READY: [Errno 9] Bad file descriptor
+2026-12-17 16:51:07,504 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-17 16:51:07,510 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 16:51:16,577 - ClientLogger - INFO - Получено: Hostage|Hello World!
+2026-12-17 16:51:33,396 - ClientLogger - INFO - Система: Hostage загрузил файл: Chikoi-The-Maid-Outland.mp3
+2026-12-17 16:58:11,895 - ClientLogger - INFO - Сервер разорвал соединение.
+2026-12-17 16:58:11,896 - ClientLogger - INFO - Отключено от сервера.

@@ -857,3 +857,105 @@
 2026-11-23 19:59:40,969 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
 2026-11-23 19:59:40,969 - ServerLogger - INFO - Пользователь Outrodox отключился!
 2026-11-23 19:59:42,367 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:34:05,384 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:37:14,996 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:37:31,843 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 13:37:33,333 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:37:33,333 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 13:37:34,110 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:37:39,754 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 13:37:43,357 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:37:43,357 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 13:37:51,948 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:39:20,689 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:49:21,721 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 13:49:25,036 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:49:25,037 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 13:50:11,651 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 13:50:17,765 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 13:50:17,766 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 13:50:19,895 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:38:39,032 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 14:40:48,163 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:40:48,163 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 14:40:50,679 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:41:06,811 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 14:41:45,117 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:41:45,117 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 14:41:50,008 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:42:25,459 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:43:20,875 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 14:43:42,053 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:43:42,054 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 14:43:43,436 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:50:12,635 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 14:50:54,302 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:50:54,302 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 14:50:55,405 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:51:39,798 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 14:52:49,160 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 15:12:00,850 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 15:12:02,277 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 41944).
+2026-12-07 15:12:02,278 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-07 15:12:11,469 - ServerLogger - INFO - Закрытие соединения.
+2026-12-07 15:12:11,470 - ServerLogger - INFO - Пользователь Hostage отключился!
+2026-12-07 15:12:16,417 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 15:12:16,418 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 15:24:42,392 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 15:24:43,954 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 47778).
+2026-12-07 15:24:43,955 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-07 15:24:49,904 - ServerLogger - INFO - [MESSAGE] Hostage : уцуц
+2026-12-07 15:24:50,113 - ServerLogger - INFO - [MESSAGE] Hostage : уц
+2026-12-07 15:24:50,240 - ServerLogger - INFO - [MESSAGE] Hostage : уц
+2026-12-07 15:24:50,406 - ServerLogger - INFO - [MESSAGE] Hostage : уц
+2026-12-07 15:24:50,528 - ServerLogger - INFO - [MESSAGE] Hostage : у
+2026-12-07 15:24:57,922 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 15:24:57,922 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 15:24:57,922 - ServerLogger - INFO - Пользователь Hostage отключился!
+2026-12-07 15:25:04,793 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-07 15:25:05,812 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 37640).
+2026-12-07 15:25:05,813 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-07 15:25:09,858 - ServerLogger - INFO - [MESSAGE] Hostage : ж
+2026-12-07 15:25:10,048 - ServerLogger - INFO - [MESSAGE] Hostage : ж
+2026-12-07 15:25:22,807 - ServerLogger - INFO - Сервер остановлен.
+2026-12-07 15:25:22,807 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-07 15:25:22,807 - ServerLogger - INFO - Пользователь Hostage отключился!
+2026-12-07 15:25:25,281 - ServerLogger - INFO - Сервер остановлен.
+2026-12-17 16:00:42,854 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-17 16:01:00,534 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 43834).
+2026-12-17 16:01:00,534 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-17 16:02:04,855 - ServerLogger - INFO - [ФАЙЛ] Получена информация о файле от Hostage: Chikoi The Maid - Asper Girl [Yakui The Maid Cover].mp3 (8495105 байт)
+2026-12-17 16:02:04,911 - ServerLogger - INFO - Файл Chikoi The Maid - Asper Girl [Yakui The Maid Cover].mp3 (8495105 байт) сохранён в uploads/Chikoi The Maid - Asper Girl [Yakui The Maid Cover].mp3
+2026-12-17 16:14:36,547 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-17 16:14:54,007 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 33452).
+2026-12-17 16:14:54,013 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-17 16:15:15,784 - ServerLogger - INFO - [ФАЙЛ] Получена информация о файле от Hostage: Chikoi The Maid - Asper Girl [Yakui The Maid Cover].mp3 (8495105 байт)
+2026-12-17 16:15:15,801 - ServerLogger - INFO - [ФАЙЛ] Chikoi The Maid - Asper Girl [Yakui The Maid Cover].mp3 (8495105 байт) сохранён локально: uploads/Chikoi The Maid - Asper Girl [Yakui The Maid Cover].mp3
+2026-12-17 16:15:15,925 - ServerLogger - INFO - [ФАЙЛ] Chikoi The Maid - Asper Girl [Yakui The Maid Cover].mp3 загружен на FTP в /files/
+2026-12-17 16:39:54,573 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-17 16:41:18,932 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 57602).
+2026-12-17 16:41:18,933 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-17 16:44:00,909 - ServerLogger - INFO - [MESSAGE] Hostage : Hello World!
+2026-12-17 16:44:02,687 - ServerLogger - INFO - Задача от клиента Hostage: TASK6
+2026-12-17 16:50:07,914 - ServerLogger - INFO - [ФАЙЛ] Получена информация о файле от Hostage: Chikoi-The-Maid-Outland.mp3 (12108835 байт)
+2026-12-17 16:50:17,772 - ServerLogger - ERROR - [ФАЙЛ] Ошибка приёма по TCP: Клиент прервал передачу
+2026-12-17 16:50:17,773 - ServerLogger - INFO - Закрытие соединения.
+2026-12-17 16:50:17,777 - ServerLogger - INFO - Пользователь Hostage отключился!
+2026-12-17 16:50:22,836 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 34100).
+2026-12-17 16:50:22,837 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-17 16:50:27,808 - ServerLogger - INFO - [ФАЙЛ] Получена информация о файле от Hostage: Chikoi-The-Maid-Outland.mp3 (12108835 байт)
+2026-12-17 16:50:36,780 - ServerLogger - ERROR - [ФАЙЛ] Ошибка приёма по TCP: Клиент прервал передачу
+2026-12-17 16:50:36,781 - ServerLogger - INFO - Закрытие соединения.
+2026-12-17 16:50:36,781 - ServerLogger - INFO - Пользователь Hostage отключился!
+2026-12-17 16:50:39,172 - ServerLogger - INFO - Сервер остановлен.
+2026-12-17 16:50:39,172 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-17 16:51:02,145 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-17 16:51:07,504 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 41116).
+2026-12-17 16:51:07,506 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-17 16:51:16,577 - ServerLogger - INFO - [MESSAGE] Hostage : Hello World!
+2026-12-17 16:51:33,227 - ServerLogger - INFO - [ФАЙЛ] Получена информация о файле от Hostage: Chikoi-The-Maid-Outland.mp3 (12108835 байт)
+2026-12-17 16:51:33,251 - ServerLogger - INFO - [ФАЙЛ] Chikoi-The-Maid-Outland.mp3 (12108835 байт) сохранён локально: uploads/Chikoi-The-Maid-Outland.mp3
+2026-12-17 16:51:33,390 - ServerLogger - INFO - [ФАЙЛ] Chikoi-The-Maid-Outland.mp3 загружен на FTP в /files/
+2026-12-17 16:58:11,895 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-17 16:58:11,895 - ServerLogger - INFO - Сервер остановлен.
+2026-12-17 16:58:11,896 - ServerLogger - INFO - Пользователь Hostage отключился!

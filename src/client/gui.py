@@ -1,5 +1,6 @@
+import os
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, filedialog
 import threading
 
 from src.client.discovery import ClientDiscovery
@@ -48,7 +49,7 @@ class ClientGUI:
         # Порт
         ttk.Label(connection_frame, text="Порт:").grid(row=0, column=2, padx=5, pady=5)
         self.port_entry = ttk.Entry(connection_frame, width=10)
-        self.port_entry.insert(0, self.client.port)
+        self.port_entry.insert(0, str(self.client.port))
         self.port_entry.grid(row=0, column=3, padx=5, pady=5)
 
         # Логин
@@ -126,6 +127,24 @@ class ClientGUI:
         self.send_button.pack(side=tk.RIGHT)
         self.send_button.config(state="disabled")  # Изначально выключено
 
+        # Поле выбора файла
+        file_frame = ttk.Frame(self.root, padding=10)
+        file_frame.pack(fill=tk.X)
+        self.file_entry = ttk.Entry(file_frame, font=("Arial", 10))
+        self.file_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 5))
+        self.file_entry.config(state='disabled')  # Изначально недоступно
+        self.file_entry.bind("<Return>", lambda e: self.send_file_from_gui())
+        # Кнопка обзора
+        self.browse_button = ttk.Button(file_frame, text="Обзор...", command=self.open_file)
+        self.browse_button.pack(side=tk.LEFT)
+        self.browse_button.config(state='disabled')  # Изначально недоступно
+        # Кнопка отправки
+        self.file_send_button = ttk.Button(file_frame, text="Отправить файл",
+                                      command=self.send_file_from_gui)
+        self.file_send_button.pack(side=tk.RIGHT)
+        self.file_send_button.config(state='disabled')  # Изначально недоступно
+
+
 
     def start_client_in_thread(self):
         """Запуск интерфейса"""
@@ -181,6 +200,9 @@ class ClientGUI:
             self.task_entry.config(state="normal")
             self.connect_button.config(state="disabled")
             self.disconnect_button.config(state="normal")
+            self.browse_button.config(state='normal')
+            self.file_send_button.config(state='normal')
+            self.file_entry.config(state='normal')
             self.message_entry.focus()
         self.root.after(0, _update)
 
@@ -194,8 +216,10 @@ class ClientGUI:
             self.connect_button.config(state="normal")
             self.task_button.config(state="disabled")
             self.task_entry.config(state="disabled")
-            self.connect_button.config(state="normal")
             self.disconnect_button.config(state="disabled")
+            self.browse_button.config(state='disabled')
+            self.file_send_button.config(state='disabled')
+            self.file_entry.config(state='disabled')
         self.root.after(0, _update)
 
     def send_task(self):
@@ -221,8 +245,11 @@ class ClientGUI:
 
 
     def run(self):
-        self.root.mainloop()
-
+        try:
+            self.root.mainloop()
+        except KeyboardInterrupt:
+            print("\n[СИСТЕМА] Прерывание с клавиатуры, закрываем клиент...")
+            self.on_closing()
     def stop_client(self):
         """Ручное отключение от сервера"""
         self.client.disconnect()
@@ -290,3 +317,60 @@ class ClientGUI:
 
         if not self.client.is_connected():
             self.start_client_in_thread() # Потом сразу подключаемся по TCP
+
+    def send_file_from_gui(self):
+
+        if not self.client.is_connected():
+            self.messages_area.insert(tk.END, "[ОШИБКА] Нет соединения с сервером.")
+            return
+
+        filepath = self.file_entry.get().strip()
+        if not filepath or not os.path.exists(filepath):
+            self.messages_area.insert(tk.END, "[ОШИБКА] Файл не найден.")
+            return
+
+        filename = os.path.basename(filepath)
+        filesize = os.path.getsize(filepath)
+
+        def _send():
+            try:
+                # 1. Заголовок
+                if not self.client.send_file_header(filename, filesize):
+                    self.root.after(0, lambda: self.messages_area.insert(
+                        tk.END, "[ОШИБКА] Не удалось отправить заголовок файла."))
+                    return
+
+                # 2. Ждём READY
+                if not self.client.wait_ready():
+                    self.root.after(0, lambda: self.messages_area.insert(
+                        tk.END, "[ОШИБКА] Сервер не подтвердил готовность."))
+                    return
+
+                # 3. Отправляем файл порциями
+                with open(filepath, "rb") as f:
+                    while True:
+                        buf = f.read(4096)
+                        if not buf:
+                            break
+                        if not self.client.send_file_bytes(buf):
+                            self.root.after(0, lambda: self.messages_area.insert(
+                                tk.END, "[ОШИБКА] Обрыв при передаче файла."))
+                            return
+
+                self.root.after(0, lambda: self.messages_area.insert(
+                    tk.END, f"[ФАЙЛ] {filename} отправлен ({filesize} байт)"))
+            except Exception as e:
+                self.root.after(0, lambda: self.messages_area.insert(
+                    tk.END, f"[ОШИБКА] Не удалось отправить файл: {e}"))
+
+        threading.Thread(target=_send, daemon=True).start()
+
+    def open_file(self):
+        """Открывает диалог выбора файла и записывает путь в поле"""
+        path = filedialog.askopenfilename(
+            title="Выберите файл для отправки",
+            filetypes=[("Все файлы", "*.*")]
+        )
+        if path:
+            self.file_entry.delete(0, tk.END)
+            self.file_entry.insert(0, path)

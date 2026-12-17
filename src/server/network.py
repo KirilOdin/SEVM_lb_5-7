@@ -2,6 +2,7 @@ import socket
 import threading
 from src.common import setup_logger, load_server_config
 from src.server.tasks import TaskExecutor
+import os
 # from pathlib import Path
 
 # Корень проекта
@@ -153,6 +154,33 @@ class ChatServer:
 
                     self.broadcast(f"{username}|{text}")
 
+                # Добавляем ветку обработки получения файла
+                elif command == "FILE":
+                    if len(parts) < 3:
+                        continue  # формат FILE|name|size
+                    filename = parts[1]
+                    try:
+                        filesize = int(parts[2])
+                    except ValueError:
+                        continue
+
+                    self.logger.info(f"[ФАЙЛ] Получена информация о файле от {username}: {filename} ({filesize} байт)")
+
+                    # Готовы принять — отвечаем клиенту
+                    try:
+                        client_socket.sendall(b"READY")
+                    except Exception as e:
+                        self.logger.error(f"Не удалось отправить READY: {e}")
+                        break
+
+                    # Принимаем файл
+                    saved_name = self.receive_file(client_socket, filename, filesize)
+                    if saved_name:
+                        self._notify_gui(f"[ФАЙЛ] {username} загрузил: {saved_name} ({filesize} байт)")
+                        self.broadcast(f"SERVER|{username} загрузил файл: {saved_name}")
+                    else:
+                        self._notify_gui(f"[ФАЙЛ] Ошибка приёма от {username}")
+
                 elif command.startswith("TASK"):
                     self.logger.info(f"Задача от клиента {username}: {command}")
 
@@ -246,3 +274,48 @@ class ChatServer:
 
         if self.on_user_update:
             self.on_user_update("clear", "")
+
+    def receive_file(self, client_socket, filename, filesize):
+        """Приём файла по TCP и загрузка его на FTP"""
+        import os
+
+        # 1. Куда складывать локально (можно и не хранить — тогда просто временная папка)
+        uploads_dir = "uploads"
+        os.makedirs(uploads_dir, exist_ok=True)
+
+        safe_name = os.path.basename(filename)  # защита от path traversal
+        filepath = os.path.join(uploads_dir, safe_name)
+
+        # 2. Приём по TCP порциями
+        try:
+            received = 0
+            chunk_size = 4096
+            with open(filepath, "wb") as f:
+                while received < filesize:
+                    chunk = client_socket.recv(min(chunk_size, filesize - received))
+                    if not chunk:
+                        raise Exception("Клиент прервал передачу")
+                    f.write(chunk)
+                    received += len(chunk)
+            self.logger.info(f"[ФАЙЛ] {safe_name} ({filesize} байт) сохранён локально: {filepath}")
+        except Exception as e:
+            self.logger.error(f"[ФАЙЛ] Ошибка приёма по TCP: {e}")
+            return None
+
+        # 3. Отправляем на FTP (best-effort: если FTP упал — файл всё равно остался локально)
+        try:
+            from src.server.ftp_client import FTPClient
+            ftp = FTPClient("127.0.0.1")
+            if ftp.connect_with_credentials("ftpuser", "1234"):
+                ok = ftp.upload_file(filepath, f"/files/{safe_name}")
+                if ok:
+                    self.logger.info(f"[ФАЙЛ] {safe_name} загружен на FTP в /files/")
+                else:
+                    self.logger.error(f"[ФАЙЛ] Не удалось загрузить {safe_name} на FTP")
+                ftp.disconnect()
+            else:
+                self.logger.error("[ФАЙЛ] Не удалось подключиться к FTP для загрузки файла")
+        except Exception as e:
+            self.logger.error(f"[ФАЙЛ] Исключение при работе с FTP: {e}")
+
+        return safe_name

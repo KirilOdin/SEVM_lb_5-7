@@ -160,3 +160,47 @@ class ChatClient:
     def is_connected(self):
         """Возвращает True, если соединение активно"""
         return self.is_running and self.client_socket is not None
+
+
+    def send_file_header(self, filename: str, filesize: int) -> bool:
+        """Отправляет заголовок FILE|name|size и ждёт READY"""
+        if not self.is_connected():
+            return False
+        try:
+            self.client_socket.sendall(f"FILE|{filename}|{filesize}".encode())
+            return True
+        except Exception as e:
+            self.logger.error(f"Ошибка отправки заголовка файла: {e}")
+            return False
+
+    def send_file_bytes(self, data: bytes) -> bool:
+        if not self.is_connected():
+            return False
+        try:
+            self.client_socket.sendall(data)
+            return True
+        except Exception as e:
+            self.logger.error(f"Ошибка отправки данных файла: {e}")
+            return False
+
+    def wait_ready(self, timeout: float = 5.0) -> bool:
+        """Ждёт ответа READY от сервера (5 байт)."""
+        if not self.is_connected():
+            return False
+        try:
+            self.client_socket.settimeout(timeout)
+            resp = b""
+            while len(resp) < 5:
+                chunk = self.client_socket.recv(5 - len(resp))
+                if not chunk:
+                    break
+                resp += chunk
+            return resp.strip() == b"READY"
+        except Exception as e:
+            self.logger.error(f"Ошибка ожидания READY: {e}")
+            return False
+        finally:
+            try:
+                self.client_socket.settimeout(None)
+            except Exception:
+                pass

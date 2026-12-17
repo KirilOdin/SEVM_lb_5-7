@@ -1,4 +1,6 @@
 import threading
+
+from server.ftp_client import FTPClient
 from src.server.network import ChatServer
 from src.server.discovery import ServerDiscovery
 import tkinter as tk
@@ -26,6 +28,11 @@ class ServerGUI:
 
         self.create_widgets()
 
+        # Создание FTP-клиента
+        self.ftp_client = None
+        # self.ftp_status_var = tk.StringVar()
+        # self.ftp_status_var.set("Не установлено")
+
 
     def create_widgets(self):
         # ========== Верхняя панель ==========
@@ -41,7 +48,7 @@ class ServerGUI:
         # Порт
         ttk.Label(connection_frame, text="Порт:").grid(row=0, column=2, padx=5, pady=5)
         self.port_entry = ttk.Entry(connection_frame, width=15)
-        self.port_entry.insert(0, self.server.port)
+        self.port_entry.insert(0, str(self.server.port))
         self.port_entry.grid(row=0, column=3, padx=5, pady=5)
 
         # Кнопки
@@ -50,6 +57,49 @@ class ServerGUI:
 
         self.stop_button = ttk.Button(connection_frame, text="Остановить сервер", width=30, command=self.stop_server, state="disabled")
         self.stop_button.grid(row=0, column=5, padx=5, pady=5)
+
+        # ========== Панель с настройками FTP-соединения ==========
+        ftp_frame = ttk.LabelFrame(self.root, text="Настройки FTP-соединения", padding=10)
+        ftp_frame.pack(fill=tk.X, padx=10, pady=5)
+
+        # IP адрес FTP-сервера
+        ttk.Label(ftp_frame, text="Адрес FTP-сервера:").grid(row=0, column=0,
+                                                                    padx=5, pady=5)
+        self.ftp_ip_entry = ttk.Entry(ftp_frame, width=20)
+        self.ftp_ip_entry.grid(row=0, column=1, padx=5, pady=5)
+        self.ftp_ip_entry.insert(0, "127.0.0.1")
+        self.ftp_ip_entry.grid(row=0, column=1, padx=5, pady=5)
+
+        # Имя пользователя
+        ttk.Label(ftp_frame, text="Имя пользователя:").grid(row=1, column=0,
+                                                                   padx=5, pady=5)
+        self.ftp_login_entry = ttk.Entry(ftp_frame, width=15)
+        self.ftp_login_entry.insert(0, "ftpuser")
+        self.ftp_login_entry.grid(row=1, column=1, padx=5, pady=5)
+
+        # Пароль пользователя
+        ttk.Label(ftp_frame, text="Пароль пользователя:").grid(row=2, column=0, padx=5, pady=5)
+        self.ftp_pass_entry = ttk.Entry(ftp_frame, width=15, show="*")
+        self.ftp_pass_entry.insert(0, "1234")
+        self.ftp_pass_entry.grid(row=2, column=1, padx=5, pady=5)
+        self.ftp_start_button = ttk.Button(ftp_frame, text="Подключиться к FTP",
+                                      width=30, command=self.start_ftp_server_connection)
+        self.ftp_start_button.grid(row=0, column=2, padx=5, pady=5)
+        self.ftp_start_anon_button = ttk.Button(ftp_frame, text="Анонимное подключение",
+                                           width=30, command=self.start_ftp_server_anon_connection)
+        self.ftp_start_anon_button.grid(row=0, column=3, padx=5, pady=5)
+
+        # Отображение состяния подключения к FTP-серверу
+        ttk.Label(ftp_frame, text="Состояние подключения: ").grid(row=1,
+                                                                         column=2, padx=5, pady=5)
+        self.ftp_status_var = tk.StringVar()
+        self.ftp_status_var.set("Не установлено")
+        ttk.Label(ftp_frame, textvariable=self.ftp_status_var).grid(row=1, column=3, padx=5, pady=5)
+        # ttk.Label(connection_frame, textvariable=self.ftp_status_var).grid(row=1, column=3, padx=5, pady=5)
+        # ttk.Label(connection_frame, textvariable=self.ftp_status_var).grid(row=1, column=3, padx=5, pady=5)
+        # ttk.Label(connection_frame, textvariable=display_text).grid(row=1, column=3,
+        #                                                             padx=5, pady=5)
+        # ftp_status2_entry = ttk.Entry(connection_frame, width=15)
 
         # ========== Основная область (две колонки) ==========
         main_panel = ttk.Frame(self.root)
@@ -134,10 +184,55 @@ class ServerGUI:
 
     def on_closing(self):
         """Отключение сервера"""
+        if self.ftp_client:
+            self.ftp_client.disconnect()
         self.server.stop()
         self.discovery.stop()
         self.root.destroy()
 
-
     def run(self):
-        self.root.mainloop()
+        try:
+            self.root.mainloop()
+        except KeyboardInterrupt:
+            print("\n[СИСТЕМА] Прерывание с клавиатуры, закрываем сервер...")
+            self.on_closing()
+
+    def start_ftp_server_anon_connection(self):
+        """Анонимное подключение к FTP"""
+        host = self.ftp_ip_entry.get().strip()
+
+        self.ftp_client = FTPClient(host)
+
+        if self.ftp_client.connect_anonymous():
+            self.ftp_status_var.set("Установлено (анонимно)")
+            self.update_message("[FTP] Анонимное подключение успешно!")
+        else:
+            self.ftp_status_var.set("Не установлено")
+            self.update_message("[FTP] Ошибка анонимного подключения.")
+
+    def start_ftp_server_connection(self):
+        """Подключение к FTP с логином и паролем"""
+        host = self.ftp_ip_entry.get().strip()
+        user = self.ftp_login_entry.get().strip()
+        pwd = self.ftp_pass_entry.get().strip()
+
+        # Сохраняем клиент в self, чтобы соединение не закрылось!
+        self.ftp_client = FTPClient(host)
+
+        if self.ftp_client.connect_with_credentials(user, pwd):
+            self.ftp_status_var.set("Установлено")
+            self.update_message("[FTP] Успешное подключение!")
+
+            # Получаем список файлов (как в методичке)
+            # files = self.ftp_client.get_file_list()
+            files = self.ftp_client.get_file_list("/files")
+            self.update_message("[FTP] Список файлов и каталогов:")
+            if not files:
+                self.update_message("  (пусто)")
+            for name, is_dir, size in files:
+                type_str = "[DIR]" if is_dir else "[FILE]"
+                size_str = f"{size} байт" if not is_dir else ""
+                self.update_message(f"  {type_str} {name} {size_str}")
+        else:
+            self.ftp_status_var.set("Не установлено")
+            self.update_message("[FTP] Ошибка подключения.")

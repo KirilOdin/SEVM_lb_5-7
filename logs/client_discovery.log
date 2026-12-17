@@ -200,3 +200,12 @@
 2026-11-23 19:57:21,213 - ClientDiscoveryLogger - INFO - Найден сервер: 127.0.0.1 ( Вычисление суммы и наименьшего делителя + чат)
 2026-11-23 19:57:44,324 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
 2026-11-23 19:57:44,324 - ClientDiscoveryLogger - INFO - Найден сервер: 127.0.0.1 ( Вычисление суммы и наименьшего делителя + чат)
+2026-12-07 15:14:52,181 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
+2026-12-07 15:14:56,361 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
+2026-12-07 15:15:04,565 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
+2026-12-17 16:38:08,312 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
+2026-12-17 16:39:57,378 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
+2026-12-17 16:39:57,379 - ClientDiscoveryLogger - INFO - Найден сервер: 127.0.0.1 ( Вычисление суммы и наименьшего делителя + чат)
+2026-12-17 16:50:58,077 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
+2026-12-17 16:51:03,887 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
+2026-12-17 16:51:03,888 - ClientDiscoveryLogger - INFO - Найден сервер: 127.0.0.1 ( Вычисление суммы и наименьшего делителя + чат)
