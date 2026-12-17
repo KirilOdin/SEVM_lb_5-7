@@ -204,3 +204,14 @@ class ChatClient:
                 self.client_socket.settimeout(None)
             except Exception:
                 pass
+
+    def request_my_files(self) -> bool:
+        """Запрос списка файлов в личном FTP-каталоге пользователя"""
+        if not self.is_connected():
+            return False
+        try:
+            self.client_socket.sendall(b"LIST|")
+            return True
+        except Exception as e:
+            self.logger.error(f"Ошибка запроса списка файлов: {e}")
+            return False

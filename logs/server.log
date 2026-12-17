@@ -959,3 +959,44 @@
 2026-12-17 16:58:11,895 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
 2026-12-17 16:58:11,895 - ServerLogger - INFO - Сервер остановлен.
 2026-12-17 16:58:11,896 - ServerLogger - INFO - Пользователь Hostage отключился!
+2026-12-17 18:01:06,933 - ServerLogger - INFO - Сервер запущен на адресе 0.0.0.0 : 12345
+2026-12-17 18:01:19,359 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 43466).
+2026-12-17 18:01:19,360 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-17 18:05:56,890 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 54056).
+2026-12-17 18:05:56,891 - ServerLogger - INFO - Outrodox вошёл в чат!
+2026-12-17 18:06:01,127 - ServerLogger - INFO - [ФАЙЛ] Hostage: chikoi-the-maid-my-last-december.jpeg (280065 байт)
+2026-12-17 18:06:01,129 - ServerLogger - INFO - [ФАЙЛ] chikoi-the-maid-my-last-december.jpeg (280065 байт) сохранён локально: uploads/chikoi-the-maid-my-last-december.jpeg
+2026-12-17 18:06:01,250 - ServerLogger - INFO - [ФАЙЛ] chikoi-the-maid-my-last-december.jpeg загружен на FTP в /files/Hostage/
+2026-12-17 18:06:42,997 - ServerLogger - INFO - [ФАЙЛ] Outrodox: Chikoi the Maid - 009 metal bucket (unreleased).mp3 (5198934 байт)
+2026-12-17 18:06:43,007 - ServerLogger - INFO - [ФАЙЛ] Chikoi the Maid - 009 metal bucket (unreleased).mp3 (5198934 байт) сохранён локально: uploads/Chikoi the Maid - 009 metal bucket (unreleased).mp3
+2026-12-17 18:06:43,127 - ServerLogger - INFO - [ФАЙЛ] Chikoi the Maid - 009 metal bucket (unreleased).mp3 загружен на FTP в /files/Outrodox/
+2026-12-17 18:10:24,542 - ServerLogger - INFO - [MESSAGE] Hostage : sdsd
+2026-12-17 18:10:32,777 - ServerLogger - INFO - [ФАЙЛ] Hostage: 1200x1200bf-60.jpg (161166 байт)
+2026-12-17 18:10:32,821 - ServerLogger - INFO - [ФАЙЛ] 1200x1200bf-60.jpg (161166 байт) сохранён локально: uploads/1200x1200bf-60.jpg
+2026-12-17 18:10:32,953 - ServerLogger - INFO - [ФАЙЛ] 1200x1200bf-60.jpg загружен на FTP в /files/Hostage/
+2026-12-17 18:10:36,705 - ServerLogger - INFO - [ФАЙЛ] Hostage: 1200x1200bf-60.jpg (161166 байт)
+2026-12-17 18:10:45,616 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 41920).
+2026-12-17 18:10:45,617 - ServerLogger - INFO - Принудительно закрыта старая сессия пользователя Hostage
+2026-12-17 18:10:45,617 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-17 18:10:46,302 - ServerLogger - ERROR - [ФАЙЛ] Ошибка приёма по TCP: Клиент прервал передачу
+2026-12-17 18:10:46,303 - ServerLogger - ERROR - Ошибка при работе с клиентом ('127.0.0.1', 43466) : [Errno 9] Bad file descriptor
+2026-12-17 18:10:49,432 - ServerLogger - INFO - [ФАЙЛ] Hostage: 1200x1200bf-60.jpg (161166 байт)
+2026-12-17 18:10:49,433 - ServerLogger - INFO - [ФАЙЛ] 1200x1200bf-60.jpg (161166 байт) сохранён локально: uploads/1200x1200bf-60.jpg
+2026-12-17 18:10:49,547 - ServerLogger - INFO - [ФАЙЛ] 1200x1200bf-60.jpg загружен на FTP в /files/Hostage/
+2026-12-17 18:11:03,723 - ServerLogger - INFO - [ФАЙЛ] Hostage: 1200x1200bf-60.jpg (161166 байт)
+2026-12-17 18:11:12,571 - ServerLogger - INFO - Обнаружен новый клиент с адресом ('127.0.0.1', 53752).
+2026-12-17 18:11:12,572 - ServerLogger - INFO - Принудительно закрыта старая сессия пользователя Hostage
+2026-12-17 18:11:12,572 - ServerLogger - INFO - Hostage вошёл в чат!
+2026-12-17 18:11:13,333 - ServerLogger - ERROR - [ФАЙЛ] Ошибка приёма по TCP: Клиент прервал передачу
+2026-12-17 18:11:13,334 - ServerLogger - ERROR - Ошибка при работе с клиентом ('127.0.0.1', 41920) : [Errno 9] Bad file descriptor
+2026-12-17 18:11:19,591 - ServerLogger - INFO - [ФАЙЛ] Hostage: 1200x1200bf-60.jpg (161166 байт)
+2026-12-17 18:11:19,593 - ServerLogger - INFO - [ФАЙЛ] 1200x1200bf-60.jpg (161166 байт) сохранён локально: uploads/1200x1200bf-60.jpg
+2026-12-17 18:11:19,707 - ServerLogger - INFO - [ФАЙЛ] 1200x1200bf-60.jpg загружен на FTP в /files/Hostage/
+2026-12-17 18:12:30,558 - ServerLogger - INFO - [ФАЙЛ] Outrodox: Chikoi The Maid - All that I have is Unfulffilled Dreams (Yowai the Maid Cover).mp3 (8785667 байт)
+2026-12-17 18:12:30,572 - ServerLogger - INFO - [ФАЙЛ] Chikoi The Maid - All that I have is Unfulffilled Dreams (Yowai the Maid Cover).mp3 (8785667 байт) сохранён локально: uploads/Chikoi The Maid - All that I have is Unfulffilled Dreams (Yowai the Maid Cover).mp3
+2026-12-17 18:12:30,695 - ServerLogger - INFO - [ФАЙЛ] Chikoi The Maid - All that I have is Unfulffilled Dreams (Yowai the Maid Cover).mp3 загружен на FTP в /files/Outrodox/
+2026-12-17 18:12:59,404 - ServerLogger - INFO - Принудительное завершение работы сокета: [Errno 22] Invalid argument
+2026-12-17 18:12:59,404 - ServerLogger - INFO - Сервер остановлен.
+2026-12-17 18:12:59,404 - ServerLogger - INFO - Пользователь Outrodox отключился!
+2026-12-17 18:12:59,404 - ServerLogger - INFO - Пользователь Hostage отключился!
+2026-12-17 18:13:02,764 - ServerLogger - INFO - Сервер остановлен.

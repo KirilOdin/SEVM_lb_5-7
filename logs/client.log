@@ -1760,3 +1760,55 @@
 2026-12-17 16:51:33,396 - ClientLogger - INFO - Система: Hostage загрузил файл: Chikoi-The-Maid-Outland.mp3
 2026-12-17 16:58:11,895 - ClientLogger - INFO - Сервер разорвал соединение.
 2026-12-17 16:58:11,896 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 18:01:19,359 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-17 18:01:19,363 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 18:01:22,444 - ClientLogger - INFO - Система: Ваш каталог /files/Hostage пуст
+2026-12-17 18:05:56,890 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Outrodox!
+2026-12-17 18:05:56,899 - ClientLogger - INFO - Система: Outrodox присоединился к чату!
+2026-12-17 18:05:56,899 - ClientLogger - INFO - Система: Outrodox присоединился к чату!
+2026-12-17 18:06:01,251 - ClientLogger - INFO - Система: Hostage загрузил файл: chikoi-the-maid-my-last-december.jpeg
+2026-12-17 18:06:01,251 - ClientLogger - INFO - Система: Hostage загрузил файл: chikoi-the-maid-my-last-december.jpeg
+2026-12-17 18:06:01,293 - ClientLogger - INFO - Система: Файл 'chikoi-the-maid-my-last-december.jpeg' сохранён в ваш каталог /files/Hostage/
+2026-12-17 18:06:43,132 - ClientLogger - INFO - Система: Outrodox загрузил файл: Chikoi the Maid - 009 metal bucket (unreleased).mp3
+2026-12-17 18:06:43,132 - ClientLogger - INFO - Система: Outrodox загрузил файл: Chikoi the Maid - 009 metal bucket (unreleased).mp3
+2026-12-17 18:06:43,172 - ClientLogger - INFO - Система: Файл 'Chikoi the Maid - 009 metal bucket (unreleased).mp3' сохранён в ваш каталог /files/Outrodox/
+2026-12-17 18:06:45,752 - ClientLogger - INFO - Система: Содержимое каталога /files/Outrodox:
+  [FILE] Chikoi the Maid - 009 metal bucket (unreleased).mp3 5198934 байт
+2026-12-17 18:06:49,653 - ClientLogger - INFO - Система: Содержимое каталога /files/Hostage:
+  [FILE] chikoi-the-maid-my-last-december.jpeg 280065 байт
+2026-12-17 18:10:24,543 - ClientLogger - INFO - Получено: Hostage|sdsd
+2026-12-17 18:10:24,543 - ClientLogger - INFO - Получено: Hostage|sdsd
+2026-12-17 18:10:32,954 - ClientLogger - INFO - Система: Hostage загрузил файл: 1200x1200bf-60.jpg
+2026-12-17 18:10:32,954 - ClientLogger - INFO - Система: Hostage загрузил файл: 1200x1200bf-60.jpg
+2026-12-17 18:10:32,995 - ClientLogger - INFO - Система: Файл '1200x1200bf-60.jpg' сохранён в ваш каталог /files/Hostage/
+2026-12-17 18:10:36,705 - ClientLogger - INFO - Получено: READY
+2026-12-17 18:10:41,709 - ClientLogger - ERROR - Ошибка ожидания READY: timed out
+2026-12-17 18:10:41,711 - ClientLogger - INFO - Ошибка при получении сообщения: timed out
+2026-12-17 18:10:41,712 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 18:10:45,616 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-17 18:10:45,625 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 18:10:45,625 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 18:10:46,302 - ClientLogger - ERROR - Ошибка ожидания READY: timed out
+2026-12-17 18:10:49,548 - ClientLogger - INFO - Система: Hostage загрузил файл: 1200x1200bf-60.jpg
+2026-12-17 18:10:49,548 - ClientLogger - INFO - Система: Hostage загрузил файл: 1200x1200bf-60.jpg
+2026-12-17 18:10:49,589 - ClientLogger - INFO - Система: Файл '1200x1200bf-60.jpg' сохранён в ваш каталог /files/Hostage/
+2026-12-17 18:11:03,723 - ClientLogger - INFO - Получено: READY
+2026-12-17 18:11:08,727 - ClientLogger - ERROR - Ошибка ожидания READY: timed out
+2026-12-17 18:11:08,728 - ClientLogger - INFO - Ошибка при получении сообщения: timed out
+2026-12-17 18:11:08,729 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 18:11:12,571 - ClientLogger - INFO - Успешное подключение к серверу 127.0.0.1:12345 под именем Hostage!
+2026-12-17 18:11:12,576 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 18:11:12,576 - ClientLogger - INFO - Система: Hostage присоединился к чату!
+2026-12-17 18:11:13,333 - ClientLogger - ERROR - Ошибка ожидания READY: timed out
+2026-12-17 18:11:19,709 - ClientLogger - INFO - Система: Hostage загрузил файл: 1200x1200bf-60.jpg
+2026-12-17 18:11:19,709 - ClientLogger - INFO - Система: Hostage загрузил файл: 1200x1200bf-60.jpg
+2026-12-17 18:11:19,750 - ClientLogger - INFO - Система: Файл '1200x1200bf-60.jpg' сохранён в ваш каталог /files/Hostage/
+2026-12-17 18:12:30,699 - ClientLogger - INFO - Система: Outrodox загрузил файл: Chikoi The Maid - All that I have is Unfulffilled Dreams (Yowai the Maid Cover).mp3
+2026-12-17 18:12:30,699 - ClientLogger - INFO - Система: Outrodox загрузил файл: Chikoi The Maid - All that I have is Unfulffilled Dreams (Yowai the Maid Cover).mp3
+2026-12-17 18:12:30,740 - ClientLogger - INFO - Система: Файл 'Chikoi The Maid - All that I have is Unfulffilled Dreams (Yowai the Maid Cover).mp3' сохранён в ваш каталог /files/Outrodox/
+2026-12-17 18:12:51,115 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 18:12:54,180 - ClientLogger - INFO - Отключено от сервера.
+2026-12-17 18:12:59,404 - ClientLogger - INFO - Сервер разорвал соединение.
+2026-12-17 18:12:59,404 - ClientLogger - INFO - Сервер разорвал соединение.
+2026-12-17 18:13:56,780 - ClientLogger - ERROR - Не удалось установить соединение: [Errno 111] Connection refused
+2026-12-17 18:13:56,782 - ClientLogger - INFO - Отключено от сервера.

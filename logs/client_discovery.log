@@ -209,3 +209,6 @@
 2026-12-17 16:50:58,077 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
 2026-12-17 16:51:03,887 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
 2026-12-17 16:51:03,888 - ClientDiscoveryLogger - INFO - Найден сервер: 127.0.0.1 ( Вычисление суммы и наименьшего делителя + чат)
+2026-12-17 18:05:50,972 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345
+2026-12-17 18:05:50,972 - ClientDiscoveryLogger - INFO - Найден сервер: 127.0.0.1 ( Вычисление суммы и наименьшего делителя + чат)
+2026-12-17 18:13:59,033 - ClientDiscoveryLogger - INFO - Отправлен DISCOVER на порт 12345

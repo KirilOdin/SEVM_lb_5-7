@@ -105,3 +105,24 @@ class FTPClient:
         except ftplib.all_errors as e:
             self.logger.error(f"[FTP] Ошибка загрузки {remote_filename}: {e}")
             return False
+
+    def ensure_dir(self, path: str) -> bool:
+        """Создаёт директорию на FTP рекурсивно, если её нет."""
+        if not self.isConnected:
+            return False
+        try:
+            old = self.ftp.pwd()
+            parts = [p for p in path.split("/") if p]
+            current = ""
+            for part in parts:
+                current += "/" + part
+                try:
+                    self.ftp.cwd(current)
+                except ftplib.error_perm:
+                    self.ftp.mkd(current)
+                    self.ftp.cwd(current)
+            self.ftp.cwd(old)
+            return True
+        except ftplib.all_errors as e:
+            self.logger.error(f"[FTP] Не удалось создать каталог {path}: {e}")
+            return False

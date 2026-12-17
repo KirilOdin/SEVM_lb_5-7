@@ -198,3 +198,7 @@
 2026-12-17 16:51:02,145 - ServerDiscoveryLogger - INFO - Слушатель обнаружения запущен на адресе 0.0.0.0 : 12345
 2026-12-17 16:51:03,887 - ServerDiscoveryLogger - INFO - Получен DISCOVER от ('127.0.1.1', 49790)
 2026-12-17 16:58:11,896 - ServerDiscoveryLogger - INFO - UDP-слушатель остановлен.
+2026-12-17 18:01:06,933 - ServerDiscoveryLogger - INFO - Слушатель обнаружения запущен на адресе 0.0.0.0 : 12345
+2026-12-17 18:05:50,972 - ServerDiscoveryLogger - INFO - Получен DISCOVER от ('127.0.1.1', 54542)
+2026-12-17 18:12:59,405 - ServerDiscoveryLogger - INFO - UDP-слушатель остановлен.
+2026-12-17 18:13:02,765 - ServerDiscoveryLogger - INFO - UDP-слушатель остановлен.

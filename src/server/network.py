@@ -157,27 +157,29 @@ class ChatServer:
                 # Добавляем ветку обработки получения файла
                 elif command == "FILE":
                     if len(parts) < 3:
-                        continue  # формат FILE|name|size
+                        continue
                     filename = parts[1]
                     try:
                         filesize = int(parts[2])
                     except ValueError:
                         continue
-
-                    self.logger.info(f"[ФАЙЛ] Получена информация о файле от {username}: {filename} ({filesize} байт)")
-
-                    # Готовы принять — отвечаем клиенту
+                    self.logger.info(f"[ФАЙЛ] {username}: {filename} ({filesize} байт)")
                     try:
                         client_socket.sendall(b"READY")
                     except Exception as e:
-                        self.logger.error(f"Не удалось отправить READY: {e}")
+                        self.logger.error(f"[ФАЙЛ] Не удалось отправить READY: {e}")
                         break
-
-                    # Принимаем файл
-                    saved_name = self.receive_file(client_socket, filename, filesize)
-                    if saved_name:
-                        self._notify_gui(f"[ФАЙЛ] {username} загрузил: {saved_name} ({filesize} байт)")
-                        self.broadcast(f"SERVER|{username} загрузил файл: {saved_name}")
+                    saved = self.receive_file(client_socket, filename, filesize, username)
+                    if saved:
+                        user_dir = f"/files/{self._safe_user_dir(username)}"
+                        self._notify_gui(f"[ФАЙЛ] {username} загрузил: {saved}")
+                        self.broadcast(f"SERVER|{username} загрузил файл: {saved}")
+                        try:
+                            client_socket.sendall(
+                                f"SERVER|Файл '{saved}' сохранён в ваш каталог {user_dir}/\n".encode()
+                            )
+                        except Exception:
+                            pass
                     else:
                         self._notify_gui(f"[ФАЙЛ] Ошибка приёма от {username}")
 
@@ -191,6 +193,12 @@ class ChatServer:
 
                     except Exception as e:
                         self.logger.error(f"Не удалось отправить результат: {e}")
+
+                elif command == "LIST":
+                    if not username:
+                        client_socket.sendall("SERVER|Сначала выполните вход\n".encode())
+                    else:
+                        self.send_user_files(client_socket, username)
 
 
         except Exception as e:
@@ -275,24 +283,20 @@ class ChatServer:
         if self.on_user_update:
             self.on_user_update("clear", "")
 
-    def receive_file(self, client_socket, filename, filesize):
-        """Приём файла по TCP и загрузка его на FTP"""
+    def receive_file(self, client_socket, filename, filesize, username):
+        """Приём файла по TCP и загрузка на FTP в каталог пользователя"""
         import os
-
-        # 1. Куда складывать локально (можно и не хранить — тогда просто временная папка)
         uploads_dir = "uploads"
         os.makedirs(uploads_dir, exist_ok=True)
-
-        safe_name = os.path.basename(filename)  # защита от path traversal
+        safe_name = os.path.basename(filename)
         filepath = os.path.join(uploads_dir, safe_name)
 
-        # 2. Приём по TCP порциями
+        # 1. Приём по TCP
         try:
             received = 0
-            chunk_size = 4096
             with open(filepath, "wb") as f:
                 while received < filesize:
-                    chunk = client_socket.recv(min(chunk_size, filesize - received))
+                    chunk = client_socket.recv(min(4096, filesize - received))
                     if not chunk:
                         raise Exception("Клиент прервал передачу")
                     f.write(chunk)
@@ -302,20 +306,68 @@ class ChatServer:
             self.logger.error(f"[ФАЙЛ] Ошибка приёма по TCP: {e}")
             return None
 
-        # 3. Отправляем на FTP (best-effort: если FTP упал — файл всё равно остался локально)
+        # 2. Загрузка на FTP в /files/<username>/
+        user_dir = f"/files/{self._safe_user_dir(username)}"
+        ftp = None
         try:
             from src.server.ftp_client import FTPClient
             ftp = FTPClient("127.0.0.1")
-            if ftp.connect_with_credentials("ftpuser", "1234"):
-                ok = ftp.upload_file(filepath, f"/files/{safe_name}")
-                if ok:
-                    self.logger.info(f"[ФАЙЛ] {safe_name} загружен на FTP в /files/")
-                else:
-                    self.logger.error(f"[ФАЙЛ] Не удалось загрузить {safe_name} на FTP")
-                ftp.disconnect()
+            if not ftp.connect_with_credentials("ftpuser", "1234"):
+                self.logger.error("[ФАЙЛ] Не удалось подключиться к FTP")
+                return safe_name
+            ftp.ensure_dir(user_dir)
+            if ftp.upload_file(filepath, f"{user_dir}/{safe_name}"):
+                self.logger.info(f"[ФАЙЛ] {safe_name} загружен на FTP в {user_dir}/")
             else:
-                self.logger.error("[ФАЙЛ] Не удалось подключиться к FTP для загрузки файла")
+                self.logger.error(f"[ФАЙЛ] Не удалось загрузить {safe_name} на FTP")
         except Exception as e:
-            self.logger.error(f"[ФАЙЛ] Исключение при работе с FTP: {e}")
-
+            self.logger.error(f"[ФАЙЛ] Исключение FTP: {e}")
+        finally:
+            if ftp:
+                ftp.disconnect()
         return safe_name
+
+    @staticmethod
+    def _safe_user_dir(username: str) -> str:
+        """Безопасное имя каталога из логина (пробелы → _, запрещённые символы → _)"""
+        import re
+        if not username:
+            return "unknown"
+        name = username.strip().replace(" ", "_")
+        name = re.sub(r'[^A-Za-z0-9_.\-А-Яа-яЁё]', "_", name)
+        return name or "unknown"
+
+
+
+    def send_user_files(self, client_socket, username):
+        """Отправляет клиенту список файлов в его FTP-каталоге"""
+        ftp = None
+        user_dir = f"/files/{self._safe_user_dir(username)}"
+        try:
+            from src.server.ftp_client import FTPClient
+            ftp = FTPClient("127.0.0.1")
+            if not ftp.connect_with_credentials("ftpuser", "1234"):
+                client_socket.sendall("SERVER|Не удалось подключиться к FTP\n".encode())
+                return
+            ftp.ensure_dir(user_dir)
+            files = ftp.get_file_list(user_dir)
+            if not files:
+                client_socket.sendall(f"SERVER|Ваш каталог {user_dir} пуст\n".encode())
+                return
+            lines = [f"Содержимое каталога {user_dir}:"]
+            for name, is_dir, size in files:
+                if name in (".", ".."):
+                    continue
+                type_str = "[DIR]" if is_dir else "[FILE]"
+                size_str = f"{size} байт" if not is_dir else ""
+                lines.append(f"  {type_str} {name} {size_str}")
+            client_socket.sendall(("SERVER|" + "\n".join(lines) + "\n").encode())
+        except Exception as e:
+            self.logger.error(f"[ФАЙЛ] Ошибка списка для {username}: {e}")
+            try:
+                client_socket.sendall(f"SERVER|Ошибка получения списка: {e}\n".encode())
+            except Exception:
+                pass
+        finally:
+            if ftp:
+                ftp.disconnect()

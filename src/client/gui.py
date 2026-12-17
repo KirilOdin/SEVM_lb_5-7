@@ -143,6 +143,10 @@ class ClientGUI:
                                       command=self.send_file_from_gui)
         self.file_send_button.pack(side=tk.RIGHT)
         self.file_send_button.config(state='disabled')  # Изначально недоступно
+        # Кнопка для запроса структуры своей папки
+        self.my_files_button = ttk.Button(file_frame, text="Мои файлы", command=self.request_my_files)
+        self.my_files_button.pack(side=tk.LEFT, padx=5)
+        self.my_files_button.config(state="disabled")
 
 
 
@@ -185,9 +189,14 @@ class ClientGUI:
             else:
                 self.message_entry.insert(tk.END, "[ОШИБКА] Не удалось отправить сообщение.")
 
-
     def update_messages(self, text):
-        self.root.after(0, lambda: self.messages_area.insert(tk.END, text))
+        def _insert():
+            for line in text.split("\n"):
+                if line.strip():
+                    self.messages_area.insert(tk.END, line)
+            self.messages_area.see(tk.END)
+
+        self.root.after(0, _insert)
 
     def on_connected(self):
         def _update():
@@ -203,6 +212,7 @@ class ClientGUI:
             self.browse_button.config(state='normal')
             self.file_send_button.config(state='normal')
             self.file_entry.config(state='normal')
+            self.my_files_button.config(state="normal")
             self.message_entry.focus()
         self.root.after(0, _update)
 
@@ -220,6 +230,7 @@ class ClientGUI:
             self.browse_button.config(state='disabled')
             self.file_send_button.config(state='disabled')
             self.file_entry.config(state='disabled')
+            self.my_files_button.config(state="disabled")
         self.root.after(0, _update)
 
     def send_task(self):
@@ -374,3 +385,9 @@ class ClientGUI:
         if path:
             self.file_entry.delete(0, tk.END)
             self.file_entry.insert(0, path)
+
+    def request_my_files(self):
+        if self.client.request_my_files():
+            self.messages_area.insert(tk.END, "[СИСТЕМА] Запрос списка файлов отправлен...")
+        else:
+            self.messages_area.insert(tk.END, "[ОШИБКА] Не удалось запросить список файлов.")
